@@ -93,6 +93,7 @@ A request body can be at most 1 MiB.
 | `rate` | `done_per_second` and `failed_per_second`, the average of the last 5 complete seconds |
 | `workers`, `queues` | The number of connected workers and of queues |
 | `paused` | The names of the paused queues |
+| `pushes` | The `PUSH` and `PUSHB` of the last minute: `commands`, `jobs`, `bulk`, `p50_ms`, `p99_ms`, `max_ms`, `avg_bytes`, `max_bytes`, and `window_seconds`. The time runs from the read of the command to its synced write. Since 0.9.1. See [Async push](/docs/concepts/async-push). |
 
 ## Metrics
 

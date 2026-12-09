@@ -3,7 +3,7 @@ title: Versions
 description: The shared version number of the server and the clients, and the option names that every client takes.
 ---
 
-The Anway server and the official clients share one version number. The current release is 0.8.0 for all of them. This page explains the version rule, the language versions that each client supports, and the option names that all clients share.
+The Anway server and the official clients share one version number. The current release is 0.9.1 for all of them. This page explains the version rule, the language versions that each client supports, and the option names that all clients share.
 
 ## One version number
 
@@ -28,6 +28,8 @@ For a pair that was tested together, use the same version for the server and the
 |---|---|
 | [Topics](/docs/concepts/topics) | v0.3.0 or later |
 | [Bulk push](/docs/concepts/bulk-push) (`PUSHB`) | v0.3.2 or later |
+| [Async push](/docs/concepts/async-push) | v0.3.2 or later of the server (`PUSHB`), and v0.9.1 or later of the clients |
+| Push latency in the console and in `GET /api/v1/overview` (`pushes`) | v0.9.1 or later of the server and of the console |
 | [Bulk publish](/docs/concepts/topics#bulk-publish) (`PUBLISHB`) | v0.5.2 or later |
 | [Schedules from the app](/docs/concepts/scheduled-jobs#schedules-from-the-app) (`SCHEDULE`) | v0.6.0 or later |
 | [Pause, run now, and run history](/docs/concepts/scheduled-jobs#in-the-console) of cron entries, in the web console and the HTTP API | v0.7.0 or later of the server and of the console. The clients do not change for it. |
