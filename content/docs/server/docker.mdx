@@ -8,7 +8,7 @@ The image `ghcr.io/thadeu/anway` holds the server binary and nothing else. Use i
 ```bash
 docker run -d --name anway \
   -p 7419:7419 \
-  -e SERVER_PASSWORD=change-me \
+  -e ANWAY_PASSWORD=change-me \
   -v anway-data:/data \
   --stop-timeout 35 \
   ghcr.io/thadeu/anway:0.5.1
@@ -31,15 +31,15 @@ The image sets these env vars:
 
 | Env var | Value in the image |
 |---|---|
-| `BIND_ADDR` | `0.0.0.0:7419` |
-| `DATA_DIR` | `/data` |
-| `CONF_DIR` | `/etc/anway/conf.d` |
+| `ANWAY_ADDR` | `0.0.0.0:7419` |
+| `ANWAY_DATA_DIR` | `/data` |
+| `ANWAY_CONF_DIR` | `/etc/anway/conf.d` |
 
 All other settings have their normal defaults. See [Configuration](/docs/server/configuration).
 
 ## Password
 
-The image binds to `0.0.0.0`, so `SERVER_PASSWORD` is required. Without it, the server does not start.
+The image binds to `0.0.0.0`, so `ANWAY_PASSWORD` is required. Without it, the server does not start.
 
 ## Data volume
 
@@ -53,7 +53,7 @@ sudo chown 65532:65532 /srv/anway/data
 
 docker run -d --name anway \
   -p 7419:7419 \
-  -e SERVER_PASSWORD=change-me \
+  -e ANWAY_PASSWORD=change-me \
   -v /srv/anway/data:/data \
   ghcr.io/thadeu/anway:0.5.1
 ```
@@ -67,7 +67,7 @@ Mount the YAML settings for cron and throttles at `/etc/anway/conf.d`:
 ```bash
 docker run -d --name anway \
   -p 7419:7419 \
-  -e SERVER_PASSWORD=change-me \
+  -e ANWAY_PASSWORD=change-me \
   -v anway-data:/data \
   -v ./conf.d:/etc/anway/conf.d:ro \
   ghcr.io/thadeu/anway:0.5.1
@@ -79,23 +79,23 @@ docker run -d --name anway \
 |---|---|
 | `docker kill -s HUP anway` | Load the YAML settings again. |
 | `docker kill -s USR1 anway` | Write a backup to `/data/backups`. |
-| `docker stop anway` | Stop. Running jobs get `SHUTDOWN_TIMEOUT` to report. |
+| `docker stop anway` | Stop. Running jobs get `ANWAY_SHUTDOWN_TIMEOUT` to report. |
 
-Set the stop timeout above `SHUTDOWN_TIMEOUT`, which is 30 seconds, so that running jobs can report. The examples use 35 seconds. In Kubernetes, use `terminationGracePeriodSeconds`.
+Set the stop timeout above `ANWAY_SHUTDOWN_TIMEOUT`, which is 30 seconds, so that running jobs can report. The examples use 35 seconds. In Kubernetes, use `terminationGracePeriodSeconds`.
 
 A restart does not stop the workers. They reconnect and fetch again.
 
 ## HTTP API
 
-To serve the [HTTP API](/docs/server/http-api) for the web console, set `WEB_ADDR` and `WEB_TOKEN`:
+To serve the [HTTP API](/docs/server/http-api) for the web console, set `ANWAY_API_ADDR` and `ANWAY_API_TOKEN`:
 
 ```bash
 docker run -d --name anway \
   -p 7419:7419 \
   -p 127.0.0.1:7420:7420 \
-  -e SERVER_PASSWORD=change-me \
-  -e WEB_ADDR=0.0.0.0:7420 \
-  -e WEB_TOKEN=change-me-too \
+  -e ANWAY_PASSWORD=change-me \
+  -e ANWAY_API_ADDR=0.0.0.0:7420 \
+  -e ANWAY_API_TOKEN=change-me-too \
   -v anway-data:/data \
   ghcr.io/thadeu/anway:0.5.1
 ```
@@ -117,9 +117,9 @@ services:
     ports:
       - "7419:7419"
     environment:
-      SERVER_PASSWORD: change-me
-      WEB_ADDR: 0.0.0.0:7420
-      WEB_TOKEN: change-me-too
+      ANWAY_PASSWORD: change-me
+      ANWAY_API_ADDR: 0.0.0.0:7420
+      ANWAY_API_TOKEN: change-me-too
     volumes:
       - anway-data:/data
       - ./conf.d:/etc/anway/conf.d:ro
@@ -131,7 +131,7 @@ services:
       - "127.0.0.1:8080:8080"
     environment:
       ANWAY_API_URL: http://anway:7420
-      WEB_TOKEN: change-me-too
+      ANWAY_API_TOKEN: change-me-too
     depends_on:
       - anway
 

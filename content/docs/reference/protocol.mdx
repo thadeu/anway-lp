@@ -77,7 +77,7 @@ A worker can send these optional fields. The web console shows them, and the ser
 | `UNSUBSCRIBE` | `{"topic","queue","jobtype"}` | `OK` |
 | `SCHEDULE` | `{"tag","entries"}`: each entry is `{"schedule","job"}`, as a cron entry of the server config | `OK`. It replaces all entries of the tag. No entries removes the tag. Since 0.6.0. |
 | `UNSCHEDULE` | `{"tag"}` | `OK`. A missing tag is not an error. Since 0.6.0. |
-| `FLUSH` | None | `OK`. It deletes all data. It is off unless the server has `ALLOW_FLUSH=true`. |
+| `FLUSH` | None | `OK`. It deletes all data. It is off unless the server has `ANWAY_ALLOW_FLUSH=true`. |
 | `END` | None | `OK`, then the server closes the connection |
 
 - `FETCH` needs a worker connection: a `HELLO` with a `wid`. With no queue names, it fetches from `default`.

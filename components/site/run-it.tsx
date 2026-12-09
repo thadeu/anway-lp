@@ -19,7 +19,7 @@ const ways: Way[] = [
   {
     title: 'As a container',
     text: 'One image for amd64 and arm64. Keep /data on a volume, and set a password before other hosts connect.',
-    commands: ['docker run -p 7419:7419 -e SERVER_PASSWORD=change-me -v anway-data:/data ghcr.io/thadeu/anway'],
+    commands: ['docker run -p 7419:7419 -e ANWAY_PASSWORD=change-me -v anway-data:/data ghcr.io/thadeu/anway'],
     href: '/docs/server/docker',
     link: 'Docker guide',
   },

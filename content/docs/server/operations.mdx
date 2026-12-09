@@ -35,7 +35,7 @@ Send `SIGUSR1` to write a consistent snapshot of the data:
 kill -USR1 <pid>
 ```
 
-- The snapshot goes to `BACKUP_DIR`. The default is `$DATA_DIR/backups`.
+- The snapshot goes to `BACKUP_DIR`. The default is `$ANWAY_DATA_DIR/backups`.
 - The file name has the UTC time, such as `jobs-20261103T141000.000000000.db`.
 - The file appears only when it is complete.
 - The log shows `backup finished` with the path, or `backup failed` with the error.
@@ -52,7 +52,7 @@ Rules for backups:
 ### Restore
 
 1. Stop the server.
-2. Replace `$DATA_DIR/jobs.db` with the snapshot file.
+2. Replace `$ANWAY_DATA_DIR/jobs.db` with the snapshot file.
 3. Start the server.
 
 ## Upgrades
@@ -71,7 +71,7 @@ Settings that an operator saves for a worker, such as its threads or autoscale, 
 
 ## Shutdown
 
-At `SIGTERM` or `SIGINT`, the server stops giving out jobs, and running jobs get up to `SHUTDOWN_TIMEOUT` (30 seconds) to report. Give your process manager a longer stop timeout, such as 35 seconds. See [Run the server](/docs/server#shutdown).
+At `SIGTERM` or `SIGINT`, the server stops giving out jobs, and running jobs get up to `ANWAY_SHUTDOWN_TIMEOUT` (30 seconds) to report. Give your process manager a longer stop timeout, such as 35 seconds. See [Run the server](/docs/server#shutdown).
 
 ## Disk
 

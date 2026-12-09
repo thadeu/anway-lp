@@ -35,7 +35,7 @@ These points come from the Anway server. Check them against the behavior that yo
 | Retry delay | `count^4 + 15 + random(0..30) * (count + 1)` seconds. The formula is an Anway choice. See [Retries](/docs/concepts/retries#backoff). |
 | `MUTATE` filter | `regexp` is a glob with `*` and `?`, matched against the job JSON. |
 | `args: null` | The server changes it to `[]`. |
-| `FLUSH` | Off unless the server has `ALLOW_FLUSH=true`. |
+| `FLUSH` | Off unless the server has `ANWAY_ALLOW_FLUSH=true`. |
 | Server shutdown | The server does not send `quiet` or `terminate` for its own shutdown. It stops giving out jobs, and lets running jobs send `ACK` or `FAIL`. Workers reconnect when the server comes back. `quiet` and `terminate` are only for an operator who stops workers. |
 | Batch status | `complete_st` and `success_st` are blank, `1` (fired), or `2` (finished). These values are an Anway choice. |
 | `INFO` | The reply has the `server` and `faktory` hashes. |

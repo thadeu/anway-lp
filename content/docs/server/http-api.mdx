@@ -8,27 +8,27 @@ The HTTP API is for operators and tools. The [web console](/docs/server/console)
 Job traffic never uses this API. Producers and workers use the TCP work protocol, so the API can be off with no effect on jobs.
 
 ```bash
-curl -H "Authorization: Bearer $WEB_TOKEN" http://127.0.0.1:7420/api/v1/overview
+curl -H "Authorization: Bearer $ANWAY_API_TOKEN" http://127.0.0.1:7420/api/v1/overview
 ```
 
 ## Turn on the API
 
-The API is off by default. Set `WEB_ADDR` to turn it on:
+The API is off by default. Set `ANWAY_API_ADDR` to turn it on:
 
 ```bash
-WEB_ADDR=127.0.0.1:7420 WEB_TOKEN=change-me-too anway
+ANWAY_API_ADDR=127.0.0.1:7420 ANWAY_API_TOKEN=change-me-too anway
 ```
 
-- An address that is not a loopback address needs `WEB_TOKEN`. Without it, the server does not start.
-- The `--web` flag has the same effect as `WEB_ADDR`.
+- An address that is not a loopback address needs `ANWAY_API_TOKEN`. Without it, the server does not start.
+- The `--web` flag has the same effect as `ANWAY_API_ADDR`.
 - The log shows `web API started` with the address.
 
 ## Authentication
 
-When `WEB_TOKEN` is set, each route under `/api` needs this header:
+When `ANWAY_API_TOKEN` is set, each route under `/api` needs this header:
 
 ```text
-Authorization: Bearer <WEB_TOKEN>
+Authorization: Bearer <ANWAY_API_TOKEN>
 ```
 
 A missing or wrong token gets status 401. `GET /healthz` needs no token.
@@ -116,7 +116,7 @@ Each point has `time`, `done`, `failed`, and `threads`:
 For a custom window, give two RFC 3339 times instead of `range`:
 
 ```bash
-curl -H "Authorization: Bearer $WEB_TOKEN" \
+curl -H "Authorization: Bearer $ANWAY_API_TOKEN" \
   "http://127.0.0.1:7420/api/v1/metrics?from=2026-11-03T14:10:00Z&until=2026-11-03T14:25:00Z"
 ```
 
@@ -129,11 +129,11 @@ Ranges longer than 24 hours read the saved minutes. `METRICS_RETENTION` sets how
 ## Queues
 
 ```bash
-curl -X POST -H "Authorization: Bearer $WEB_TOKEN" http://127.0.0.1:7420/api/v1/queues/mailers/pause
+curl -X POST -H "Authorization: Bearer $ANWAY_API_TOKEN" http://127.0.0.1:7420/api/v1/queues/mailers/pause
 
-curl -X POST -H "Authorization: Bearer $WEB_TOKEN" http://127.0.0.1:7420/api/v1/queues/mailers/resume
+curl -X POST -H "Authorization: Bearer $ANWAY_API_TOKEN" http://127.0.0.1:7420/api/v1/queues/mailers/resume
 
-curl -X DELETE -H "Authorization: Bearer $WEB_TOKEN" http://127.0.0.1:7420/api/v1/queues/mailers/jobs
+curl -X DELETE -H "Authorization: Bearer $ANWAY_API_TOKEN" http://127.0.0.1:7420/api/v1/queues/mailers/jobs
 ```
 
 - Pause and resume reply `{"queue": "mailers"}`.
@@ -145,7 +145,7 @@ curl -X DELETE -H "Authorization: Bearer $WEB_TOKEN" http://127.0.0.1:7420/api/v
 `GET /api/v1/jobs` returns one page of jobs:
 
 ```bash
-curl -H "Authorization: Bearer $WEB_TOKEN" \
+curl -H "Authorization: Bearer $ANWAY_API_TOKEN" \
   "http://127.0.0.1:7420/api/v1/jobs?set=dead&limit=50&jobtype=email"
 ```
 
@@ -177,7 +177,7 @@ The reply has `groups`, each with `group`, `count`, and `latest`, the newest job
 `POST /api/v1/jobs/actions` changes jobs of a set:
 
 ```bash
-curl -X POST -H "Authorization: Bearer $WEB_TOKEN" \
+curl -X POST -H "Authorization: Bearer $ANWAY_API_TOKEN" \
   -d '{"action": "requeue", "set": "retries", "group": "9f2ca17e04d1"}' \
   http://127.0.0.1:7420/api/v1/jobs/actions
 ```
@@ -210,7 +210,7 @@ The server does not stop the worker process. The worker can still run the code t
 `POST /api/v1/jobs` takes a job payload, with the wire field names:
 
 ```bash
-curl -X POST -H "Authorization: Bearer $WEB_TOKEN" \
+curl -X POST -H "Authorization: Bearer $ANWAY_API_TOKEN" \
   -d '{"jobtype": "email.welcome", "args": ["ana@example.com"], "queue": "default"}' \
   http://127.0.0.1:7420/api/v1/jobs
 ```
@@ -233,7 +233,7 @@ The reply has status 201 and `{"jid": "..."}`. Without a `jid` in the body, the 
 `PATCH /api/v1/workers/{wid}` changes the threads, the autoscale, or both:
 
 ```bash
-curl -X PATCH -H "Authorization: Bearer $WEB_TOKEN" \
+curl -X PATCH -H "Authorization: Bearer $ANWAY_API_TOKEN" \
   -d '{"autoscale": {"min": 4, "max": 40}}' \
   http://127.0.0.1:7420/api/v1/workers/<wid>
 ```
@@ -287,7 +287,7 @@ A worker reports its threads only if its client sends them. A client that does n
 ```
 
 - `id` is a short hash of the source, the tag, the job type, and the schedule. It stays the same after a restart, and after a new `SCHEDULE` with the same entry. A new schedule or job type gives a new id.
-- `source` is `conf.d` for an entry of a YAML file in `CONF_DIR`, or `client` for an entry that an app sent with `SCHEDULE`. A `client` entry also has its `tag`. The `conf.d` entries come first, in file order, then the `client` entries, by tag.
+- `source` is `conf.d` for an entry of a YAML file in `ANWAY_CONF_DIR`, or `client` for an entry that an app sent with `SCHEDULE`. A `client` entry also has its `tag`. The `conf.d` entries come first, in file order, then the `client` entries, by tag.
 - `next_runs` has the next 5 times, in UTC. `next` is the first of them.
 - `job` is the job that the entry pushes, with the defaults of a push: queue `default`, `retry` 25, and `reserve_for` 1800.
 - `paused` is null for an entry that runs on its schedule.
@@ -310,7 +310,7 @@ Since 0.7.0:
 | `DELETE /api/v1/schedules/tags/{tag}` | `200 {"tag": "..."}`, also for a tag with no entries |
 
 ```bash
-curl -X POST -H "Authorization: Bearer $WEB_TOKEN" \
+curl -X POST -H "Authorization: Bearer $ANWAY_API_TOKEN" \
   -d '{"by": "Ana"}' \
   http://127.0.0.1:7420/api/v1/schedules/3f9a2c41d0be/pause
 ```

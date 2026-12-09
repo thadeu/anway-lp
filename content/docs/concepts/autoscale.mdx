@@ -125,7 +125,7 @@ Open **Workers** in the [web console](/docs/server/console), and click **Scale**
 
 ```bash
 curl -X PATCH http://127.0.0.1:7420/api/v1/workers/$WID \
-  -H "Authorization: Bearer $WEB_TOKEN" \
+  -H "Authorization: Bearer $ANWAY_API_TOKEN" \
   -d '{"concurrency": 12}'
 ```
 

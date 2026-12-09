@@ -93,7 +93,7 @@ The **Jobs** page of the web console also lists the scheduled jobs.
 
 ## Cron
 
-The server pushes cron jobs itself. You do not need a client process for the schedule. Add the entries to a YAML file in the server `CONF_DIR`:
+The server pushes cron jobs itself. You do not need a client process for the schedule. Add the entries to a YAML file in the server `ANWAY_CONF_DIR`:
 
 ```yaml title="conf.d/cron.yml"
 cron:
@@ -125,7 +125,7 @@ cron:
 
 The example uses `expires_in: 60`. If its job waits more than 60 seconds in the queue, the server discards it at fetch. See [Expiring jobs](/docs/concepts/unique-jobs#expiring-jobs).
 
-The **Schedules** page of the [web console](/docs/server/console) shows each cron entry, with its job, queue, source, the time of the next run, and its last runs. See [In the console](#in-the-console), and [Configuration](/docs/server/configuration) for `CONF_DIR`.
+The **Schedules** page of the [web console](/docs/server/console) shows each cron entry, with its job, queue, source, the time of the next run, and its last runs. See [In the console](#in-the-console), and [Configuration](/docs/server/configuration) for `ANWAY_CONF_DIR`.
 
 ## Schedules from the app
 

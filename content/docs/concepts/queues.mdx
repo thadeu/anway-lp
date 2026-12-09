@@ -177,7 +177,7 @@ console.warn(sizes.media);
 
 ## Throttles
 
-A throttle limits how many jobs of a queue run at the same time. Use it for a queue that calls a slow API or a small database. Set throttles in a YAML file in the server `CONF_DIR`:
+A throttle limits how many jobs of a queue run at the same time. Use it for a queue that calls a slow API or a small database. Set throttles in a YAML file in the server `ANWAY_CONF_DIR`:
 
 ```yaml title="conf.d/throttles.yml"
 throttles:
@@ -195,4 +195,4 @@ throttles:
 - The server checks throttled queues before the other queues of a fetch, and keeps the order inside each group.
 - `SIGHUP` reloads the files. The **Schedules** page of the web console shows the throttles and the places in use.
 
-See [Configuration](/docs/server/configuration) for `CONF_DIR`.
+See [Configuration](/docs/server/configuration) for `ANWAY_CONF_DIR`.

@@ -9,39 +9,56 @@ Configure the server in two places:
 - **YAML files** in the settings directory set cron jobs and queue throttles. `SIGHUP` loads them again with no restart.
 
 ```bash
-BIND_ADDR=0.0.0.0:7419 \
-SERVER_PASSWORD=change-me \
-DATA_DIR=/var/lib/anway \
-CONF_DIR=/etc/anway/conf.d \
+ANWAY_ADDR=0.0.0.0:7419 \
+ANWAY_PASSWORD=change-me \
+ANWAY_DATA_DIR=/var/lib/anway \
+ANWAY_CONF_DIR=/etc/anway/conf.d \
 anway
 ```
 
 ## Env vars
 
-The env vars have no product prefix, so a rename of the product does not change your deployments.
+Since 0.8.0, the env vars have the `ANWAY_` prefix, so they do not hit the env of another app in a shared scope.
 
 | Env var | Default | Meaning |
 |---|---|---|
-| `BIND_ADDR` | `127.0.0.1:7419` | Address of the work protocol. |
-| `DATA_DIR` | `./data` | Storage directory. |
-| `CONF_DIR` | `./conf.d` | Directory of the YAML settings. |
-| `SERVER_PASSWORD` | Empty | Client password. Required when `BIND_ADDR` is not a loopback address. |
-| `ALLOW_FLUSH` | `false` | Set to `true` to turn on the `FLUSH` command, which deletes all data. |
-| `TLS_CERT_FILE` | Empty | TLS certificate, as a PEM file. Set it with `TLS_KEY_FILE`. |
-| `TLS_KEY_FILE` | Empty | TLS private key, as a PEM file. Set it with `TLS_CERT_FILE`. |
-| `WEB_ADDR` | Empty | Address of the HTTP API. Empty turns the API off. |
-| `WEB_TOKEN` | Empty | Token of the HTTP API. Required when `WEB_ADDR` is not a loopback address. |
+| `ANWAY_ADDR` | `127.0.0.1:7419` | Address of the work protocol. |
+| `ANWAY_DATA_DIR` | `./data` | Storage directory. |
+| `ANWAY_CONF_DIR` | `./conf.d` | Directory of the YAML settings. |
+| `ANWAY_PASSWORD` | Empty | Client password. Required when `ANWAY_ADDR` is not a loopback address. |
+| `ANWAY_ALLOW_FLUSH` | `false` | Set to `true` to turn on the `FLUSH` command, which deletes all data. |
+| `ANWAY_TLS_CERT_FILE` | Empty | TLS certificate, as a PEM file. Set it with `ANWAY_TLS_KEY_FILE`. |
+| `ANWAY_TLS_KEY_FILE` | Empty | TLS private key, as a PEM file. Set it with `ANWAY_TLS_CERT_FILE`. |
+| `ANWAY_API_ADDR` | Empty | Address of the HTTP API. Empty turns the API off. |
+| `ANWAY_API_TOKEN` | Empty | Token of the HTTP API. Required when `ANWAY_API_ADDR` is not a loopback address. |
 | `METRICS_RETENTION` | `24h` | Time that saved metrics stay. From `1h` to `60d`. Accepts Go durations, such as `36h`, and days, such as `30d`. |
-| `BACKUP_DIR` | `$DATA_DIR/backups` | Directory of the backup snapshots. |
-| `SHUTDOWN_TIMEOUT` | `30s` | Longest time that running jobs get to report at shutdown. The server stops sooner when no job runs. A Go duration. |
+| `BACKUP_DIR` | `$ANWAY_DATA_DIR/backups` | Directory of the backup snapshots. |
+| `ANWAY_SHUTDOWN_TIMEOUT` | `30s` | Longest time that running jobs get to report at shutdown. The server stops sooner when no job runs. A Go duration. |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, or `error`. |
+
+### Old names
+
+0.8.0 still reads the names of 0.7, with one warning at start for each. 0.9.0 removes them. When both names are set, the new name wins. An old name also wins over the defaults of the Docker image, so a deploy that changes only the image keeps its settings.
+
+| Old | New |
+|---|---|
+| `BIND_ADDR` | `ANWAY_ADDR` |
+| `DATA_DIR` | `ANWAY_DATA_DIR` |
+| `CONF_DIR` | `ANWAY_CONF_DIR` |
+| `SERVER_PASSWORD` | `ANWAY_PASSWORD` |
+| `WEB_ADDR` | `ANWAY_API_ADDR` |
+| `WEB_TOKEN` | `ANWAY_API_TOKEN` |
+| `SHUTDOWN_TIMEOUT` | `ANWAY_SHUTDOWN_TIMEOUT` |
+| `ALLOW_FLUSH` | `ANWAY_ALLOW_FLUSH` |
+| `TLS_CERT_FILE` | `ANWAY_TLS_CERT_FILE` |
+| `TLS_KEY_FILE` | `ANWAY_TLS_KEY_FILE` |
 
 The server does not start in these cases:
 
-- `BIND_ADDR` is not a loopback address, and `SERVER_PASSWORD` is empty.
-- `WEB_ADDR` is not a loopback address, and `WEB_TOKEN` is empty.
-- Only one of `TLS_CERT_FILE` and `TLS_KEY_FILE` is set.
-- `METRICS_RETENTION`, `SHUTDOWN_TIMEOUT`, or `LOG_LEVEL` has a value that is not valid.
+- `ANWAY_ADDR` is not a loopback address, and `ANWAY_PASSWORD` is empty.
+- `ANWAY_API_ADDR` is not a loopback address, and `ANWAY_API_TOKEN` is empty.
+- Only one of `ANWAY_TLS_CERT_FILE` and `ANWAY_TLS_KEY_FILE` is set.
+- `METRICS_RETENTION`, `ANWAY_SHUTDOWN_TIMEOUT`, or `LOG_LEVEL` has a value that is not valid.
 
 A loopback address is `localhost`, `127.0.0.1`, or another loopback IP, such as `::1`.
 
@@ -51,12 +68,12 @@ Flags have priority over env vars.
 
 | Flag | Env var |
 |---|---|
-| `--bind` | `BIND_ADDR` |
-| `--data-dir` | `DATA_DIR` |
-| `--conf-dir` | `CONF_DIR` |
-| `--tls-cert` | `TLS_CERT_FILE` |
-| `--tls-key` | `TLS_KEY_FILE` |
-| `--web` | `WEB_ADDR` |
+| `--bind` | `ANWAY_ADDR` |
+| `--data-dir` | `ANWAY_DATA_DIR` |
+| `--conf-dir` | `ANWAY_CONF_DIR` |
+| `--tls-cert` | `ANWAY_TLS_CERT_FILE` |
+| `--tls-key` | `ANWAY_TLS_KEY_FILE` |
+| `--web` | `ANWAY_API_ADDR` |
 | `--version` | None |
 | `--help` | None |
 
@@ -64,7 +81,7 @@ The other settings have no flag. The password and the token have no flag, becaus
 
 ## YAML settings
 
-The server reads all `*.yml` and `*.yaml` files in `CONF_DIR`, in name order, and merges them. A missing directory is the same as an empty one.
+The server reads all `*.yml` and `*.yaml` files in `ANWAY_CONF_DIR`, in name order, and merges them. A missing directory is the same as an empty one.
 
 ```yaml title="conf.d/jobs.yml"
 throttles:
