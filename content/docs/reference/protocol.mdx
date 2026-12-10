@@ -48,6 +48,7 @@ A worker can send these optional fields. The web console shows them, and the ser
 |---|---|
 | `concurrency` | The jobs that the worker runs at once, shown as threads. |
 | `tag` | A short name for the app or the role of the process, such as `shop`. |
+| `name` | Optional. A label for the process in the web console, in place of `hostname:pid`. Only a label: the server never uses it as a key. Since 0.9.2. |
 | `queues` | The queues that the worker fetches, in order. |
 | `autoscale` | `{"max": n}` or `{"min": n, "max": n}`, to start with autoscale on. `min` is `concurrency` by default. |
 | `max_concurrency` | The most threads that the worker can run, such as the size of its database pool. The server never asks for more, and lowers an autoscale max to it. |

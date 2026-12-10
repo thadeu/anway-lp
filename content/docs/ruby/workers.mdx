@@ -284,11 +284,25 @@ The console shows each worker process as `hostname:pid`, with its tag, queues, t
 
 - The hostname is the machine name. Set `hostname` in `config/anway.yml`, or `ANWAY_HOSTNAME`.
 - The tag is the app folder, for example `shop` for `~/code/shop`. Set `tag` in `config/anway.yml`, `ANWAY_TAG`, or `--tag`.
-- `ANWAY_HOSTNAME` and `ANWAY_TAG` have priority over the file.
+- The name is optional. It is a label that the console shows in place of `hostname:pid`. Set `name` in `config/anway.yml`, `ANWAY_WORKER_NAME`, or `--name`. Since 0.9.2.
+- `ANWAY_HOSTNAME`, `ANWAY_TAG`, and `ANWAY_WORKER_NAME` have priority over the file.
 
 ```yaml title="config/anway.yml"
 hostname: worker.1
 tag: shop
+name: Mailer
+```
+
+The name is only a label. The hostname and the tag stay the identity of the worker, and a thread count saved in the console belongs to them. Two processes with one config file get their names from one file each, or from `--name`:
+
+```yaml title="config/anway/high.yml"
+name: Atendimento (alta)
+queues: [staging-high]
+```
+
+```bash
+bundle exec anway worker -C config/anway/high.yml
+bundle exec anway worker --name Mailer -q mailers
 ```
 
 In containers, set `ANWAY_HOSTNAME` to a stable name, such as `worker.1`. A random hostname gives the worker a new name at each deploy, and a thread count saved in the console does not apply.

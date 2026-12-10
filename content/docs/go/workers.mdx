@@ -160,12 +160,13 @@ The server saves a change from the web UI or the API for the worker name: hostna
 
 ## Worker identity
 
-The web UI shows each worker by its hostname and tag.
+The web UI shows each worker by its hostname and tag. With a name, it shows the name in place of `hostname:pid`.
 
 | Field | Default | Meaning |
 |---|---|---|
 | `Hostname` | The machine name | The name of the worker. |
 | `Tag` | None | A short name for the app or the role of the process, such as `shop`. |
+| `Name` | `ANWAY_WORKER_NAME`, else none | Optional. A label for the web UI, such as `Mailer`. It is only a label: the hostname and the tag stay the identity of the worker. Since 0.9.2. |
 | `Labels` | None | More labels. The worker always sends the label `go` first. |
 
 The worker also sends its process id, and a new random worker id at each `Run`.
@@ -229,6 +230,7 @@ All fields of `anway.WorkerOptions` are optional.
 | `Autoscale` | `*anway.Autoscale` | nil (off) | Starts the worker with autoscale on. |
 | `Hostname` | `string` | The machine name | The name of the worker in the web UI. |
 | `Tag` | `string` | None | A short name for the app or the role of the process. |
+| `Name` | `string` | `ANWAY_WORKER_NAME` | Optional. A label for the worker in the web UI. Since 0.9.2. |
 | `ShutdownTimeout` | `time.Duration` | 25 seconds | The time for running jobs to finish at a stop. |
 | `CancelGrace` | `time.Duration` | 5 seconds | The time for canceled jobs to return. |
 | `Labels` | `[]string` | None | More labels. The worker also sends `go`. |

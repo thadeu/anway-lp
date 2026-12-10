@@ -158,12 +158,13 @@ The server saves a change from the web UI or the API for the worker name: `hostn
 
 ## Worker identity
 
-The web UI shows each worker by its hostname and tag.
+The web UI shows each worker by its hostname and tag. With a name, it shows the name in place of `hostname:pid`.
 
 | Option | Default | Meaning |
 |---|---|---|
 | `hostname` | `os.hostname()` | The name of the worker. |
 | `tag` | None | A short name for the app or the role of the process, such as `shop`. |
+| `name` | `ANWAY_WORKER_NAME`, else none | Optional. A label for the web UI, such as `Mailer`. It is only a label: the hostname and the tag stay the identity of the worker. Since 0.9.2. |
 | `labels` | `[]` | More labels. The worker always sends the label `js` first. |
 
 The worker also sends its process id, and a new random worker id at each `run`.
@@ -227,6 +228,7 @@ All options are optional.
 | `autoscale` | `{ min?, max }` | Off | Starts the worker with autoscale on. |
 | `hostname` | `string` | `os.hostname()` | The name of the worker in the web UI. |
 | `tag` | `string` | None | A short name for the app or the role of the process. |
+| `name` | `string` | `ANWAY_WORKER_NAME` | Optional. A label for the worker in the web UI. Since 0.9.2. |
 | `shutdownTimeout` | `number` | `25000` | Milliseconds for running jobs to finish at a stop. |
 | `cancelGrace` | `number` | `5000` | Milliseconds for canceled jobs to return. |
 | `beatInterval` | `number` | `15000` | Milliseconds between heartbeats. |

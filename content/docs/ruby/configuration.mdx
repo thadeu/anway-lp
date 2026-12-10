@@ -41,6 +41,7 @@ production:
 | `timeout` | Number | `25` | Seconds for jobs to finish at a stop. |
 | `labels` | List | `[]` | Worker labels. The gem always adds `ruby`. |
 | `hostname` | String | The machine name | The worker hostname in the console. |
+| `name` | String | None | Optional. A label for the worker in the console, in place of `hostname:pid`. Since 0.9.2. |
 | `tag` | String | The app folder | The name of the app in the console. Cron entries need a `tag` set here, in `ANWAY_TAG`, or with `--tag`: the app folder is not used for them. |
 | `autoscale` | Hash | Off | `max`, and `min` if you want. Both are positive integers, and `min` is at most `max`. |
 | `require` | String | `config/environment.rb` | The file that loads the jobs. |
@@ -158,6 +159,7 @@ The gem takes the url in this order:
 | `ANWAY_SERVER_PATH` | Another server binary for the embedded server. The gem for the `ruby` platform has no server, so it needs this variable or a url. |
 | `ANWAY_HOSTNAME` | The worker hostname. It has priority over `hostname` in the file. |
 | `ANWAY_TAG` | The worker tag. It has priority over `tag` in the file. |
+| `ANWAY_WORKER_NAME` | The worker name. It has priority over `name` in the file. Since 0.9.2. |
 | `ANWAY_CONSOLE_PATH` | The console binary. It has priority over `console.path`. |
 | `ANWAY_IN_PUMA` | `true` or `false`: turns `plugin :anway` on or off. Without it, the plugin runs only in development. |
 | `ANWAY_WORKER` | The worker process sets it to `1` before it loads the app. Read it in your app, for example to set the database pool. |

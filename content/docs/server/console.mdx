@@ -111,7 +111,7 @@ end
 | Schedules | Cron entries, grouped by app, with a readable schedule, the last run, the next run, and the last 8 runs. Throttles. | Run an entry now, pause and resume it, and remove the entries of an app with no worker. Since 0.7.0. |
 | Components (`/ui`) | Each design system component of the console, with working examples | |
 
-A worker shows as `hostname:pid`, with its tag. A topic subscription with no worker shows **No worker**: its copies wait in the queue until a worker fetches from it.
+A worker shows as `hostname:pid`, with its tag, or by its name when its config has one (since 0.9.2). Its details show `hostname:pid`. A topic subscription with no worker shows **No worker**: its copies wait in the queue until a worker fetches from it.
 
 ## Schedules
 

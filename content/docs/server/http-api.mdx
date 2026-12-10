@@ -220,7 +220,7 @@ The reply has status 201 and `{"jid": "..."}`. Without a `jid` in the body, the 
 
 ## Workers
 
-`GET /api/v1/workers` lists the worker processes, with hostname, pid, tag, queues, threads, busy count, start time, and last beat. Each worker also has:
+`GET /api/v1/workers` lists the worker processes, with hostname, pid, tag, name (since 0.9.2, empty when the worker sends none), queues, threads, busy count, start time, and last beat. Each worker also has:
 
 | Key | Meaning |
 |---|---|
@@ -264,7 +264,7 @@ A worker reports its threads only if its client sends them. A client that does n
 
 ## Topics
 
-`GET /api/v1/topics` lists each topic with its subscriptions. Each subscription has its queue, job type, `retry`, `reserve_for`, `created_at`, and `workers`: the connected workers that fetch from its queue, with `wid`, `hostname`, `pid`, `tag`, and `labels`. See [Topics](/docs/concepts/topics).
+`GET /api/v1/topics` lists each topic with its subscriptions. Each subscription has its queue, job type, `retry`, `reserve_for`, `created_at`, and `workers`: the connected workers that fetch from its queue, with `wid`, `hostname`, `pid`, `tag`, `name`, and `labels`. See [Topics](/docs/concepts/topics).
 
 ## Schedules
 
